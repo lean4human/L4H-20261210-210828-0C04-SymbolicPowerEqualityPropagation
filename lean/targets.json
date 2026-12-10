@@ -24,6 +24,30 @@
           "value": "本题考察 Cohen–Macaulay 条件和给定的生成序列条件是否足以让某个高次幂的相等传递到所有正次幂，从而判定传递性结论中的 Gorenstein 假设能否省去。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum length is two. The first colon prefix is zero, diagonal index pairs are included, and the universal conclusion starts at exponent one.",
+        "correspondence": {
+          "conclusion": "For the same ideal, equality of symbolic and ordinary powers at one exponent at least two implies equality at every positive exponent.",
+          "correspondence": "The Lean binders use B for the ring, J for the ideal and rs for the list. An existential hypothesis and a distinct universal conclusion preserve the direction and ranges of the two exponent clauses.",
+          "definitions": "Page 6 gives the symbolic-power definition and Definition 2.1 gives the ordered d-sequence. Page 12 defines A(I) for the associated-prime wording.",
+          "hypotheses": "The ideal is radical in a commutative Noetherian Cohen–Macaulay ring. Its generating d-sequence has length at least two and its prefix omitting the last entry is regular.",
+          "reviewer": "site-review-ytnqZ_66rqpZo8r9hDuuzdlTwvJRDEPpZek0dIUN8qk",
+          "scope": "The paper gives the containment of A(I) in the associated primes of R/I² as another formulation. The target registers the direct power-propagation implication. Graph questions concern different scopes.",
+          "source_statement": "Question 3.10 on page 14 asks whether equality at some exponent at least two forces equality at every positive exponent. Page 12 fixes the section’s minimum sequence length."
+        },
+        "dependencies": "The target uses Mathlib localization, ideal powers, regularity and Krull dimension. The fixed upstream definitions unfold to the target and its theorem supplies the later disproof.",
+        "domains": "The ring carrier is Type in the frozen formalization, which contains the pinned counterexample and suffices for a disproof of the unrestricted question. Exponents are naturals with the lower bounds in the paper.",
+        "evidence": {
+          "audit_sha256": "6034c90585d2fd697eeac981c29dc35bb1513d81bfb81a06823d1b118a2a7fb4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f7cef4095f7bbb57e3f8cbebb91e088cf97926c92b40dc53c2939e72468a6543"
+        },
+        "nonvacuity": "The fixed result supplies a Noetherian local Cohen–Macaulay domain and a radical two-generated ideal satisfying the premises, with equality at two and failure at three.",
+        "preparer": "site-publication-082b5b9ce0533731c7a67b28a0f76cf7b213d054",
+        "reviewer": "site-review-ytnqZ_66rqpZo8r9hDuuzdlTwvJRDEPpZek0dIUN8qk",
+        "source_sha256": "ac3e8457847f2651a59dbd3eda49309ca78b540ac8177163f2b71ed1ddd776a7",
+        "target_digest": "50b0c84b0533a3d5f00bb2952ce670e95e0e809bb40f892145ab9c4011d69f56"
+      },
       "source": {
         "authors": [
           "Marie Amalore Nambi",
@@ -35,7 +59,7 @@
         "revision": "082b5b9ce0533731c7a67b28a0f76cf7b213d054",
         "sha256": "ac3e8457847f2651a59dbd3eda49309ca78b540ac8177163f2b71ed1ddd776a7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "50b0c84b0533a3d5f00bb2952ce670e95e0e809bb40f892145ab9c4011d69f56"
     }
   }
