@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero-dimensional maximal localization can use the empty regular list. The outer binder allows nonlocal rings and rings with zero divisors.",
+      "clause": "cohen-macaulay-ring",
+      "conclusion": "The ambient hypotheses apply to the propagation implication for ideals of the given ring.",
+      "definitions": "For each maximal q, the list ys is regular over the localization and its length equals the Krull dimension there. This is the local Cohen–Macaulay condition at all maximal ideals.",
+      "dependencies": "This uses maximal ideals, Localization.AtPrime, Mathlib regular sequences and Krull dimension.",
+      "hypotheses": "The ring is commutative Noetherian by Sections 2 and 3. The target assumes Cohen–Macaulayness, with the Gorenstein premise of Theorem 3.8(3) omitted as requested.",
+      "nonvacuity": "The registered counterexample is a two-dimensional Noetherian local domain with R_cohenMacaulay establishing the required condition.",
+      "quantifiers": "The outer binder ranges over each carrier B with commutative ring and Noetherian instances. The Cohen–Macaulay condition quantifies over every maximal ideal q of B.",
+      "scope_and_credit": "The ambient hypotheses come from Nambi and Selvaraja’s Question 3.10 and Sections 2 and 3. The fixed counterexample is in the universe of the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length two is admitted and leaves a one-element prefix. Page 12 fixes a minimum length that excludes empty and singleton generating lists.",
+      "clause": "radical-ideal-and-generators",
+      "conclusion": "Both comparisons of powers use J, with a possible witness exponent depending on J and the ring.",
+      "definitions": "Ideal.ofList rs generates the ideal from the entries. J.IsRadical states radicality of that same ideal.",
+      "dependencies": "Mathlib’s generated ideal and radicality predicates handle the ideal hypothesis, and the d-sequence clause uses the same rs.",
+      "hypotheses": "The antecedents require two or more entries, equality of J with the generated ideal, and radicality. The rest of Section 3 fixes m≥2 on page 12.",
+      "nonvacuity": "The pinned theorem uses the two generators x and a of IR and supplies its radicality and equality with Ideal.ofList [x,a].",
+      "quantifiers": "The target quantifies over each ideal J and ordered list rs in the same ring B.",
+      "scope_and_credit": "The original authors specify radicality on page 14 and the length bound on page 12. The target adds no associated-prime or unmixedness assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=2 the prefix is the first singleton list. The assumed m≥2 ensures that m−1 is positive.",
+      "clause": "regular-initial-segment",
+      "conclusion": "The prefix regularity enters as a hypothesis of the implication and leaves the last generator subject to the other clauses.",
+      "definitions": "List.take takes the first m−1 entries from a list of length m. IsRegular B states regularity over the original ring.",
+      "dependencies": "The correspondence uses Mathlib’s IsRegular, List.take and the same list length as in the generating hypothesis.",
+      "hypotheses": "The regularity premise applies to the prefix that omits the last generator, independently of the identities required of the whole list.",
+      "nonvacuity": "The counterexample supplies x_regular for the first entry x of its two-element list.",
+      "quantifiers": "The ordered list from the outer binders supplies the prefix. Its length is one less than that of the original list.",
+      "scope_and_credit": "The prefix is explicit in Nambi and Selvaraja’s Question 3.10 and Theorem 3.8. The fixed counterexample verifies this premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first prefix is the zero ideal. The admissible pairs include i=j and therefore include the square multiplier at a diagonal pair.",
+      "clause": "ordered-d-sequence",
+      "conclusion": "The dSequence antecedent captures the ordered d-sequence condition required in the power-propagation question.",
+      "definitions": "Erasing the entry gives the other generators. At a zero-based index i, take i.val uses the entries strictly before i. The membership equivalence expresses equality of the corresponding colon ideals.",
+      "dependencies": "Fin gives the index conversion, and List.eraseIdx, List.take and Ideal.ofList give the deleted and prefix lists and their generated ideals.",
+      "hypotheses": "Both minimal generation and all colon identities of Definition 2.1 are required. The separate equality with Ideal.ofList identifies the generated ideal with J.",
+      "nonvacuity": "The two-entry witness satisfies both minimality checks and all ordered-pair identities through xa_dsequence.",
+      "quantifiers": "Minimality is checked at every index i. For all pairs i≤j and all ring elements z, the two prefix-ideal membership tests are equivalent.",
+      "scope_and_credit": "Definition 2.1 on page 6 attributes the notion to Huneke. The present question applying the definition is by Nambi and Selvaraja.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Contraction is defined even when the localization map has a kernel. The auxiliary Lean function is total on naturals and the question uses positive exponents.",
+      "clause": "symbolic-power",
+      "conclusion": "The premise and conclusion each compare this symbolic power with the ordinary power at the same exponent.",
+      "definitions": "Ideal.map extends the ordinary power to the localization. Ideal.comap is the inverse image of that ideal, and the indexed meet takes the intersection of all such inverse images.",
+      "dependencies": "Ideal.IsMinimalPrime.isPrime gives the instance for Localization.AtPrime. Map, comap and the lattice meet implement extension, contraction and intersection.",
+      "hypotheses": "Section 2 defines symbolic powers using minimal primes. The present question applies that definition to a radical ideal in the stated Noetherian ring.",
+      "nonvacuity": "The fixed counterexample supplies IR_square and IR_cube for this very definition with its two minimal primes.",
+      "quantifiers": "For each exponent the meet ranges over all ideals that are minimal primes of J. Primality follows from minimality.",
+      "scope_and_credit": "The definition is on page 6. The fixed Trureturing definition symbolicPower at lines 244–248 has the same Lean body.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first possible witness is two and the conclusion includes one. Exponent zero supplies neither a witness nor an obligation.",
+      "clause": "power-propagation",
+      "conclusion": "The conclusion asks for equality of both powers of the very same ideal at every positive exponent.",
+      "definitions": "The left-hand power is symbolic and the right-hand power is ordinary in both equalities. The target is the affirmative implication.",
+      "dependencies": "The direct Lean implication uses the stated ring and ideal definitions. Theorem 3.8(1)–(2) and the Section 2 associated-prime criterion give the context for the other wording.",
+      "hypotheses": "The premise assumes equality at an unspecified exponent at least two. Exponent two is a permissible witness.",
+      "nonvacuity": "The registered result instantiates the witness with the square equality and contradicts the universal conclusion through the cube inequality.",
+      "quantifiers": "For fixed ring, ideal and list, the antecedent has an existential exponent n≥2. The consequent quantifies independently over every exponent at least one.",
+      "scope_and_credit": "Question 3.10 on page 14 is the original prompt. The later Trureturing result is the registered refutation of the exact implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f7cef4095f7bbb57e3f8cbebb91e088cf97926c92b40dc53c2939e72468a6543",
+  "repository": "lean4human/L4H-20261210-210828-0C04-SymbolicPowerEqualityPropagation",
+  "reviewer_operation": "site-review-ytnqZ_66rqpZo8r9hDuuzdlTwvJRDEPpZek0dIUN8qk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses cover the ambient ring, radical ideal and ordered generators, regular prefix, d-sequence identities, symbolic powers and the propagation implication. Pages 12–14 supply the sequence length and positive exponent conventions. Section 2 and Theorem 3.8(1)–(2) relate the accompanying associated-prime phrasing to the direct formulation. The same witness has no embedded associated prime at the square and has one at the cube, which lies in A(I). Question 3.10 is due to Nambi and Selvaraja and the later formal refutation is due to Trureturing.",
+  "source_digest": "ac3e8457847f2651a59dbd3eda49309ca78b540ac8177163f2b71ed1ddd776a7",
+  "target_id": "proposition"
+}
